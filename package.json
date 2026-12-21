@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "description": "Normalized Grand Archive TCG card metadata (JSON and CSV) from api.gatcg.com.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zugruul/grand-archive-cards.git"
+  },
   "type": "module",
   "engines": {
     "node": "24.x"

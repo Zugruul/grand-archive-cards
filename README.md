@@ -28,6 +28,10 @@ Requests are sent one at a time with a 300 ms minimum spacing, honest `User-Agen
 
 ## Rights & attribution
 
-Grand Archive TCG, card names, card text, set names, and artwork are copyright © Weebs of the Shore LLC. This repository is an unofficial fan/developer metadata snapshot and is not affiliated with or endorsed by Weebs of the Shore LLC.
+The code, the schemas and the work of this repository are under the [MIT licence](LICENSE). You can use, change and share them, also in commercial work. In each copy or fork, keep the copyright line and the licence text, with the link to this repository (<https://github.com/Zugruul/grand-archive-cards>).
 
-No repository licence has been chosen yet. Keep this repository private until redistribution rights for card metadata and a code/schema licence are confirmed with Weebs of the Shore LLC.
+The software and the data come as they are, with no warranty. The author is not liable for their use.
+
+The MIT licence does not cover the card names, card texts, set names and pictures. They are copyright © Weebs of the Shore LLC. There is no written permission from Weebs of the Shore LLC for their use here, and this repository cannot give you rights to them.
+
+This repository is an unofficial fan/developer metadata snapshot. It is not affiliated with or endorsed by Weebs of the Shore LLC.
