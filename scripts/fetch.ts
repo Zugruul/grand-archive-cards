@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createClient } from "./http.ts";
@@ -10,6 +10,7 @@ import {
   normalizeDataset,
   setsToCsv,
 } from "./normalize.ts";
+import { updateReadme } from "./readme.ts";
 import { validateDataset } from "./validate.ts";
 
 interface SearchResponse {
@@ -67,6 +68,8 @@ async function main(argv: string[]): Promise<void> {
     rawCards,
   });
   validateDataset(dataset);
+  const readmePath = join(rootDir, "README.md");
+  const readme = updateReadme(await readFile(readmePath, "utf8"), dataset.meta);
 
   await mkdir(join(rootDir, "json"), { recursive: true });
   await mkdir(join(rootDir, "csv"), { recursive: true });
@@ -101,6 +104,7 @@ async function main(argv: string[]): Promise<void> {
     `${JSON.stringify(meta, null, 2)}\n`,
     "utf8",
   );
+  await writeFile(readmePath, readme, "utf8");
 
   console.log(
     `Wrote ${dataset.cards.length} cards, ${dataset.editions.length} editions, ${dataset.sets.length} sets.`,

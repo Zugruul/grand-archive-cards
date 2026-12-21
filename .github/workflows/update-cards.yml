@@ -1,0 +1,84 @@
+name: Update card data
+
+on:
+  workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: Accept a fall of more than 2% in cards, editions or sets
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-cards
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Fetch and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+      changed: ${{ steps.changes.outputs.changed }}
+      message: ${{ steps.changes.outputs.message }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+      - run: npm ci
+      - run: npm run fetch
+      - run: npm run validate
+      - run: npm run typecheck
+      - run: npm test
+      - name: Compare with the last version
+        id: changes
+        env:
+          ALLOW_SHRINK: ${{ inputs.allow_shrink }}
+        run: node scripts/changes.ts
+      - if: steps.changes.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: card-data
+          path: |
+            json
+            csv
+            meta.json
+            README.md
+          if-no-files-found: error
+          retention-days: 1
+
+  # Only this job can write, and it runs no code from npm.
+  commit:
+    name: Commit to main
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # The exact commit that was compared: if main moved, the push is refused.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.update.outputs.base }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: card-data
+      - name: Commit and push
+        env:
+          MESSAGE: ${{ needs.update.outputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add json csv meta.json README.md
+          git commit -m "$MESSAGE"
+          git push origin HEAD:refs/heads/main

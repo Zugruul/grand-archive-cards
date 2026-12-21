@@ -15,6 +15,15 @@ Normalized Grand Archive TCG card metadata (JSON and CSV) fetched from the offic
 
 Card image files are **never** stored in this repository; `image_url` references official `https://api.gatcg.com/cards/images/...` URLs only.
 
+## Update the data
+
+The workflow "Update card data" fetches the cards, checks them and commits the new files to `main`. Start it by hand in one of these ways:
+
+- On GitHub, open the **Actions** tab, select **Update card data**, then select **Run workflow**.
+- In a terminal, run `gh workflow run update-cards.yml`.
+
+If there is no new card data, the run makes no commit. The run stops when the number of cards, editions or sets falls by more than 2%. To accept such a fall, set the input `allow_shrink`: `gh workflow run update-cards.yml -f allow_shrink=true`. An empty file always stops the run.
+
 ## Rebuild & validate
 
 ```sh
@@ -24,7 +33,7 @@ npm run validate
 npm test
 ```
 
-Requests are sent one at a time with a 300 ms minimum spacing, honest `User-Agent: ga-cli/0.1 (card-catalog-sync)`, persistent disk caching (`$GA_CACHE_DIR` or `~/.cache/ga-cli/http`), and immediate stop on HTTP `401` / `403`.
+Requests are sent one at a time with a 300 ms minimum spacing, honest `User-Agent: ga-cli/0.1 (card-catalog-sync)`, persistent disk caching (`$GA_CACHE_DIR` or `~/.cache/ga-cli/http`), and immediate stop on HTTP `401` / `403` and on a repeated `429`.
 
 ## Rights & attribution
 
