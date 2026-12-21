@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "code": "C",
+    "name": "Common"
+  },
+  {
+    "id": 2,
+    "code": "U",
+    "name": "Uncommon"
+  },
+  {
+    "id": 3,
+    "code": "R",
+    "name": "Rare"
+  },
+  {
+    "id": 4,
+    "code": "SR",
+    "name": "Super Rare"
+  },
+  {
+    "id": 5,
+    "code": "UR",
+    "name": "Ultra Rare"
+  },
+  {
+    "id": 6,
+    "code": "PR",
+    "name": "Promotional Rare"
+  },
+  {
+    "id": 7,
+    "code": "CSR",
+    "name": "Collector Super Rare"
+  },
+  {
+    "id": 8,
+    "code": "CUR",
+    "name": "Collector Ultra Rare"
+  },
+  {
+    "id": 9,
+    "code": "CPR",
+    "name": "Collector Promo Rare"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "source": "https://api.gatcg.com",
+  "api_commit_hash": "0ce137942e1ca3486655473fed14ca8453594f28",
+  "api_db": "production-live",
+  "fetched_at": "2026-12-21T08:03:06.584Z",
+  "counts": {
+    "cards": 2814,
+    "editions": 5563,
+    "sets": 73,
+    "rarities": 9
+  },
+  "files": {
+    "json/card.json": {
+      "sha256": "04c9a695ca262f9d264eae27618e8ac58e0b7c471b0907473651c49887880549",
+      "bytes": 1772664
+    },
+    "json/edition.json": {
+      "sha256": "2c55bbfa8f74b94ffd90259a1e1053fec2faeec67d45429bc247dfa577b15b08",
+      "bytes": 4323042
+    },
+    "json/set.json": {
+      "sha256": "09efcc308c43226205be694d4444bd040f42d97d4172091175479159b47405c7",
+      "bytes": 9177
+    },
+    "json/rarity.json": {
+      "sha256": "8625b98d030ed6a72fea98aad5e6eed38c053afde082f357adfe4ed427788342",
+      "bytes": 612
+    },
+    "json/options.json": {
+      "sha256": "9f5c1392db30deb56a12c52c82f05d6acc84daa51fa91f1f90831290ef5282fb",
+      "bytes": 26675
+    },
+    "csv/cards.csv": {
+      "sha256": "36a19979a3256a6c7f9e6af5259fa92f059ed0fa1074e93d2b3db2dd64f11f55",
+      "bytes": 842081
+    },
+    "csv/editions.csv": {
+      "sha256": "fae4873c6347f71b1e5dc6680e1ac9fbc4ea34f0a56944fac1e9d316b6ed2200",
+      "bytes": 863798
+    },
+    "csv/sets.csv": {
+      "sha256": "ae2a57b240ccd02fc4e4cb0b2c90e0bd232e3ed5aeddffc29004b6285a8dff3a",
+      "bytes": 4905
+    }
+  }
+}
