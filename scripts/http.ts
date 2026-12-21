@@ -50,6 +50,7 @@ export function createClient(opts: ClientOptions = {}) {
     opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
 
   let lastRequestAt = 0;
+  let rateLimited = false;
   let queue: Promise<unknown> = Promise.resolve();
 
   async function fetchOnce(url: string): Promise<string> {
@@ -94,12 +95,19 @@ export function createClient(opts: ClientOptions = {}) {
         );
       }
 
+      if (res.status === 429) {
+        if (rateLimited) {
+          throw new Error(`GET ${url} got a repeated HTTP 429; stopping`);
+        }
+        rateLimited = true;
+      }
+
       if (RETRY_STATUSES.has(res.status) && attempt < BACKOFF_MS.length) {
         const retryAfter =
           res.status === 429
             ? parseRetryAfter(res.headers.get("retry-after"))
             : null;
-        await sleep(retryAfter ?? BACKOFF_MS[attempt]);
+        await sleep(Math.max(retryAfter ?? 0, BACKOFF_MS[attempt]));
         continue;
       }
 

@@ -97,4 +97,34 @@ describe("gentle HTTP client", () => {
     expect(calls).toBe(3);
     expect(sleeps).toEqual([2000, 3000]);
   });
+
+  it("stops on a repeated 429 in the same run, also for another URL", async () => {
+    const cacheDir = mkdtempSync(join(tmpdir(), "ga-http-429-"));
+    dirs.push(cacheDir);
+    const sleeps: number[] = [];
+    let calls = 0;
+    const client = createClient({
+      cacheDir,
+      minDelayMs: 0,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+      },
+      fetchImpl: async () => {
+        calls++;
+        return calls === 2
+          ? new Response("{}", { status: 200 })
+          : new Response("Too Many Requests", {
+              status: 429,
+              headers: { "Retry-After": "0" },
+            });
+      },
+    });
+
+    await client.getJson("https://api.gatcg.com/a");
+    await expect(client.getJson("https://api.gatcg.com/b")).rejects.toThrow(
+      /repeated HTTP 429; stopping/,
+    );
+    expect(calls).toBe(3);
+    expect(sleeps).toEqual([1000]);
+  });
 });
