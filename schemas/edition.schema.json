@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grand Archive Editions",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "uuid",
+      "card_uuid",
+      "slug",
+      "collector_number",
+      "set_id",
+      "set_prefix",
+      "set_name",
+      "language",
+      "rarity",
+      "configuration",
+      "orientation",
+      "other_orientation_edition_ids",
+      "image_url",
+      "circulations",
+      "circulation_templates"
+    ],
+    "properties": {
+      "uuid": { "type": "string", "minLength": 1 },
+      "card_uuid": { "type": "string", "minLength": 1 },
+      "slug": { "type": "string", "minLength": 1 },
+      "collector_number": { "type": "string", "minLength": 1 },
+      "set_id": { "type": "string", "minLength": 1 },
+      "set_prefix": { "type": "string", "minLength": 1 },
+      "set_name": { "type": "string", "minLength": 1 },
+      "language": { "type": "string", "minLength": 1 },
+      "release_date": { "type": ["string", "null"] },
+      "rarity": { "type": "integer", "minimum": 1, "maximum": 9 },
+      "rarity_code": { "type": "string", "minLength": 1 },
+      "configuration": { "type": "string" },
+      "orientation": { "type": ["string", "null"] },
+      "other_orientation_edition_ids": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "image_url": { "type": ["string", "null"] },
+      "illustrator": { "type": ["string", "null"] },
+      "effect_raw": { "type": ["string", "null"] },
+      "flavor": { "type": ["string", "null"] },
+      "circulations": { "type": "array" },
+      "circulation_templates": { "type": "array" }
+    },
+    "additionalProperties": false
+  }
+}

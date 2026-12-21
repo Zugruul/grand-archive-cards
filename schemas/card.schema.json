@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grand Archive Cards",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "uuid",
+      "slug",
+      "name",
+      "types",
+      "subtypes",
+      "classes",
+      "elements",
+      "edition_uuids"
+    ],
+    "properties": {
+      "uuid": { "type": "string", "minLength": 1 },
+      "slug": { "type": "string", "minLength": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "default_edition": { "type": ["string", "null"] },
+      "cost_type": { "type": ["string", "null"] },
+      "cost_value": { "type": ["string", "null"] },
+      "cost_memory": { "type": ["number", "null"] },
+      "cost_reserve": { "type": ["number", "null"] },
+      "level": { "type": ["number", "null"] },
+      "power": { "type": ["number", "null"] },
+      "life": { "type": ["number", "null"] },
+      "durability": { "type": ["number", "null"] },
+      "speed": { "type": ["boolean", "null"] },
+      "elements": { "type": "array", "items": { "type": "string" } },
+      "classes": { "type": "array", "items": { "type": "string" } },
+      "types": { "type": "array", "items": { "type": "string" } },
+      "subtypes": { "type": "array", "items": { "type": "string" } },
+      "effect_raw": { "type": ["string", "null"] },
+      "flavor": { "type": ["string", "null"] },
+      "edition_uuids": { "type": "array", "items": { "type": "string" } }
+    },
+    "additionalProperties": false
+  }
+}

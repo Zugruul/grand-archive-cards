@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grand Archive Sets",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "prefix", "name", "language", "release_date"],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "prefix": { "type": "string", "minLength": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "language": { "type": "string", "minLength": 1 },
+      "release_date": { "type": ["string", "null"] }
+    },
+    "additionalProperties": false
+  }
+}

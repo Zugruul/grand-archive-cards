@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grand Archive Search Options",
+  "type": "object",
+  "required": ["rarity", "set", "language", "circulation", "configuration", "type", "element", "class", "subtype"]
+}
